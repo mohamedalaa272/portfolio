@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohamed Alaa — CV</title>
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlowcond-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlowcond-600.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Barlow Condensed"; src: url("fonts/barlowcond-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "IBM Plex Sans"; src: url("fonts/plexsans-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "IBM Plex Sans"; src: url("fonts/plexsans-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "IBM Plex Sans"; src: url("fonts/plexsans-600.woff2") format("woff2"); font-weight: 600; }
+
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+
+  :root {
+    --ink: #15181c;
+    --ink-2: #4d545d;
+    --line: rgba(21, 24, 28, .22);
+    --accent: #0d6b45;
+    --cond: "Barlow Condensed", "Liberation Sans Narrow", sans-serif;
+    --body: "IBM Plex Sans", "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body {
+    font-family: var(--body);
+    font-size: 10.3pt;
+    line-height: 1.5;
+  }
+  a { color: var(--ink); text-decoration: none; }
+
+  header { border-bottom: 2.5pt solid var(--accent); padding-bottom: 6mm; margin-bottom: 5mm; }
+  .name {
+    font-family: var(--cond); font-weight: 700; font-size: 38pt; line-height: .85;
+    letter-spacing: -.005em; text-transform: uppercase; margin: 0;
+  }
+  .role {
+    font-family: var(--cond); font-weight: 500; font-size: 14.5pt; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--accent); margin: 3mm 0 0;
+  }
+  .contact {
+    font-size: 9.2pt; color: var(--ink-2); margin: 2.5mm 0 0;
+  }
+  .contact span { color: var(--line); padding: 0 2mm; }
+
+  section { display: grid; grid-template-columns: 32mm 1fr; column-gap: 7mm; padding: 4.6mm 0; border-top: .4pt solid var(--line); }
+  section:first-of-type { border-top: 0; padding-top: 0; }
+  .lbl {
+    font-family: var(--cond); font-weight: 600; font-size: 9pt; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent); padding-top: .6mm;
+  }
+  h2 { margin: 0; font-size: 10.3pt; font-weight: 600; }
+
+  p { margin: 0 0 2.4mm; }
+  p:last-child { margin-bottom: 0; }
+
+  .job { margin-bottom: 5mm; }
+  .job:last-child { margin-bottom: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .job-role { font-family: var(--cond); font-weight: 600; font-size: 12.6pt; letter-spacing: .03em; text-transform: uppercase; margin: 0; }
+  .job-when { font-family: var(--cond); font-weight: 500; font-size: 9.2pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+  .job-org { font-size: 9.8pt; font-weight: 600; margin: .6mm 0 1.6mm; }
+  .job-org span { font-weight: 400; color: var(--ink-2); }
+
+  ul { margin: 0; padding: 0 0 0 4.6mm; list-style: none; }
+  li { position: relative; margin-bottom: 1.4mm; }
+  li::before {
+    content: ""; position: absolute; left: -4.2mm; top: 1.5mm;
+    width: 1.5mm; height: 1.5mm; border-radius: 50%; border: .4pt solid var(--accent);
+  }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 1.4mm 2.6mm; }
+  .skills span {
+    border: .4pt solid var(--line); padding: 1mm 2.2mm; font-size: 9.4pt;
+  }
+  .skills span::before {
+    content: ""; display: inline-block; width: 1.4mm; height: 1.4mm; border-radius: 50%;
+    background: var(--accent); margin-right: 1.6mm; vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 class="name">Mohamed Alaa</h1>
+  <p class="role">IT Help Desk Specialist</p>
+  <p class="contact">
+    Giza, Egypt <span>/</span> <a href="mailto:alaamohames199@gmail.com">alaamohames199@gmail.com</a> <span>/</span> <a href="https://github.com/mohamedalaa272">github.com/mohamedalaa272</a> <span>/</span> <a href="https://www.linkedin.com/in/mohamedalaa272">linkedin.com/in/mohamedalaa272</a>
+  </p>
+</header>
+
+<section>
+  <p class="lbl">Profile</p>
+  <div>
+    <p>IT Help Desk Specialist at Telemedia Egypt, keeping a call centre's technology running: monitoring the IVR system and the CRM software tied to the company database, supporting agents when a machine, headset or technical problem stops them taking calls, setting up services for new accounts and linking them to their PBX and the client's hotline, routing calls from the database, and supporting Windows 7 and Windows 10 machines.</p>
+    <p>Two years of analogue CCTV and Hikvision installation and maintenance at Reyhana Tech before that. Early in my IT career and deliberate about where it goes: studying for the CCNA, with the exam targeted for 2027.</p>
+  </div>
+</section>
+
+<section>
+  <p class="lbl">Experience</p>
+  <div>
+    <div class="job">
+      <div class="job-head">
+        <h2 class="job-role">IT Help Desk</h2>
+        <span class="job-when">May 2026 — present</span>
+      </div>
+      <p class="job-org">Telemedia Egypt <span>· Cairo, Egypt</span></p>
+      <ul>
+        <li>Monitor the IVR system and the CRM software that runs on the company database, so faults are caught before the floor feels them.</li>
+        <li>Support agents when a machine, headset or technical problem stops them taking calls.</li>
+        <li>Set up services for new accounts and link each one to its PBX and the client's hotline.</li>
+        <li>Route calls from the database, and keep remote access to servers working.</li>
+        <li>Support Windows 7 and Windows 10 machines across the call centre.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head">
+        <h2 class="job-role">CCTV Installation and Maintenance Technician</h2>
+        <span class="job-when">2023 — 2025</span>
+      </div>
+      <p class="job-org">Reyhana Tech</p>
+      <ul>
+        <li>Installed and maintained analogue CCTV systems and Hikvision devices.</li>
+        <li>Diagnosed and repaired hardware faults on site.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="lbl">Education</p>
+  <div>
+    <div class="job-head">
+      <h2 class="job-role">Bachelor's degree, Management Information Systems</h2>
+      <span class="job-when">Graduated 2024</span>
+    </div>
+    <p class="job-org">Taiba Higher Institute <span>· Saqqara Road</span></p>
+  </div>
+</section>
+
+<section>
+  <p class="lbl">Certification</p>
+  <div>
+    <div class="job-head">
+      <h2 class="job-role">CCNA — Cisco</h2>
+      <span class="job-when">In progress · exam targeted 2027</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="lbl">Skills</p>
+  <div class="skills">
+    <span>Windows 7 and 10</span>
+    <span>Help desk support</span>
+    <span>IVR systems</span>
+    <span>Call centre support</span>
+    <span>Server monitoring</span>
+    <span>Hikvision</span>
+    <span>CCTV</span>
+    <span>Remote user support</span>
+    <span>Computer hardware troubleshooting</span>
+    <span>PBX and hotline provisioning</span>
+  </div>
+</section>
+</body>
+</html>
