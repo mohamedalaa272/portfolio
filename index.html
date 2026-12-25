@@ -10,10 +10,21 @@
 <meta name="theme-color" content="#f7f2e8">
 <link rel="canonical" href="https://mohamedalaa272.github.io/portfolio/">
 <meta property="og:type" content="profile">
+<meta property="og:site_name" content="Mohamed Alaa">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Mohamed Alaa | IT Help Desk Specialist">
-<meta property="og:description" content="IT Help Desk Specialist at Telemedia Egypt: IVR and CRM support, PBX provisioning, Windows and hardware troubleshooting. CCNA in progress.">
+<meta property="og:description" content="IT Help Desk Specialist at Telemedia Egypt: IVR and CRM support, PBX provisioning, Windows and hardware troubleshooting. CCNA in progress. Open to IT support roles in Cairo.">
 <meta property="og:url" content="https://mohamedalaa272.github.io/portfolio/">
-<meta property="og:image" content="https://mohamedalaa272.github.io/portfolio/img/portrait-c.jpg">
+<meta property="og:image" content="https://mohamedalaa272.github.io/portfolio/img/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamed Alaa, IT Help Desk Specialist at Telemedia Egypt, Cairo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mohamed Alaa | IT Help Desk Specialist">
+<meta name="twitter:description" content="IT Help Desk Specialist at Telemedia Egypt: IVR and CRM support, PBX provisioning, Windows and hardware troubleshooting. CCNA in progress. Open to IT support roles in Cairo.">
+<meta name="twitter:image" content="https://mohamedalaa272.github.io/portfolio/img/og-card.jpg">
+<meta name="twitter:image:alt" content="Mohamed Alaa, IT Help Desk Specialist at Telemedia Egypt, Cairo">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b52'/%3E%3Ctext x='16' y='21.5' font-family='Helvetica,Arial,sans-serif' font-size='12.5' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bitter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -49,7 +60,12 @@ setTimeout(function () {
   <article class="card">
 
     <div class="hero" id="top">
-      <img src="img/portrait-c.jpg" width="800" height="800" alt="Mohamed Alaa in a beige overshirt and white tee against a plain grey wall, one hand resting on his chest" fetchpriority="high" decoding="async">
+      <img src="img/portrait-c.jpg"
+           srcset="img/portrait-c.jpg 800w, img/portrait-c-1600.jpg 1600w"
+           sizes="(min-width: 848px) 798px, 100vw"
+           width="800" height="800"
+           alt="Mohamed Alaa in a beige overshirt and white tee against a plain grey wall, one hand resting on his chest"
+           fetchpriority="high" decoding="async">
     </div>
 
     <div class="card-body">
@@ -58,6 +74,7 @@ setTimeout(function () {
         <h1 class="name">Mohamed&nbsp;Alaa</h1>
         <p class="role">IT Help Desk Specialist</p>
         <p class="where">Telemedia Egypt <span aria-hidden="true">&middot;</span> Cairo, Egypt</p>
+        <p class="available"><span class="available__dot" aria-hidden="true"></span>Open to IT support roles in Cairo</p>
 
         <ul class="links" role="list">
           <li>
@@ -95,7 +112,14 @@ setTimeout(function () {
           </a>
           <a class="button button--ghost" href="mailto:alaamohames199@gmail.com">Email me</a>
         </p>
-        <p class="email-line"><small>alaamohames199@gmail.com</small></p>
+        <p class="email-line">
+          <span class="email-line__address">alaamohames199@gmail.com</span>
+          <button class="copy" type="button" data-copy="alaamohames199@gmail.com" aria-label="Copy email address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15h-.5A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5V6"/></svg>
+            <span class="copy__label">Copy</span>
+          </button>
+          <span class="copy__note" role="status" aria-live="polite"></span>
+        </p>
       </div>
 
       <dl class="facts">

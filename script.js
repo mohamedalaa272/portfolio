@@ -113,3 +113,63 @@
     observer.observe(el);
   });
 }());
+
+/* 4. Copy the email address.
+   The button only exists in the layout when this script runs, so with
+   JavaScript off there is no dead control, just selectable text. Where the
+   clipboard API is missing or refused, the address is selected instead so
+   one keystroke still copies it. */
+
+(function copyEmail() {
+  'use strict';
+
+  var buttons = document.querySelectorAll('[data-copy]');
+  if (!buttons.length) { return; }
+
+  Array.prototype.forEach.call(buttons, function (button) {
+    var row = button.parentNode;
+    var note = row.querySelector('.copy__note');
+    var label = button.querySelector('.copy__label');
+    var address = row.querySelector('.email-line__address');
+    var value = button.getAttribute('data-copy');
+    var timer = null;
+
+    function say(message, nextLabel) {
+      if (note) { note.textContent = message; }
+      if (label) { label.textContent = nextLabel; }
+      if (timer) { clearTimeout(timer); }
+      timer = setTimeout(function () {
+        if (note) { note.textContent = ''; }
+        if (label) { label.textContent = 'Copy'; }
+      }, 2800);
+    }
+
+    function selectAddress() {
+      if (!address || !window.getSelection || !document.createRange) { return false; }
+      var range = document.createRange();
+      range.selectNodeContents(address);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      return true;
+    }
+
+    function fallback() {
+      if (selectAddress()) {
+        say('Address selected. Press Ctrl+C, or Command+C on a Mac.', 'Copy');
+      } else {
+        say('Select the address above and copy it.', 'Copy');
+      }
+    }
+
+    button.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          say('Email address copied.', 'Copied');
+        }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+}());

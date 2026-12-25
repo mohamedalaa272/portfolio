@@ -220,12 +220,64 @@ h1, h2, h3 { margin: 0; }
   max-width: 62ch;
 }
 
+.available {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.available__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(11, 107, 82, .15);
+}
+
 .email-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
   margin-top: 12px;
   font-size: 14px;
   color: var(--muted);
-  overflow-wrap: anywhere;
 }
+
+.email-line__address { overflow-wrap: anywhere; }
+
+/* the copy control is only shown once the script that makes it work is running */
+.copy {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--chip);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color .16s ease, color .16s ease;
+}
+
+.js .copy { display: inline-flex; }
+
+.copy svg { width: 14px; height: 14px; }
+
+.copy:hover,
+.copy:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+.copy__note { font-size: 13px; color: var(--accent); }
+.copy__note:empty { display: none; }
 
 /* ---------- icon links ---------- */
 
@@ -609,6 +661,7 @@ h1, h2, h3 { margin: 0; }
   .name { font-size: 40px; }
   .role { margin-top: 12px; font-size: 22px; }
   .welcome { margin-top: 20px; font-size: 17px; }
+  .available { margin-top: 12px; font-size: 14.5px; }
 
   .links { margin-top: 20px; }
   .tile { padding: 4px 12px 4px 4px; gap: 8px; }
@@ -642,7 +695,7 @@ h1, h2, h3 { margin: 0; }
 
 @media print {
   body { background: #fff; color: #000; font-size: 11pt; }
-  .site-header, .skip-link, .actions, .links, .foot a { display: none; }
+  .site-header, .skip-link, .actions, .links, .copy, .foot a { display: none; }
   .js .intro > *, .js .hero img, .js [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
@@ -682,6 +735,7 @@ h1, h2, h3 { margin: 0; }
 .js .intro > *:nth-child(5) { transition-delay: .24s; }
 .js .intro > *:nth-child(6) { transition-delay: .28s; }
 .js .intro > *:nth-child(7) { transition-delay: .32s; }
+.js .intro > *:nth-child(8) { transition-delay: .36s; }
 
 .js.is-ready .intro > *,
 .js.is-ready .hero img {
