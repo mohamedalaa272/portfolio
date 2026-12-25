@@ -57,3 +57,59 @@
 
   pairs.forEach(function (pair) { observer.observe(pair.section); });
 }());
+
+/* 3. Motion.
+   The hero settles in on load and each section eases in once as it comes
+   into view. Both are skipped entirely when the visitor asks for reduced
+   motion or the browser cannot observe intersections, in which case
+   everything is simply shown. */
+
+(function motion() {
+  'use strict';
+
+  var root = document.documentElement;
+  var items = document.querySelectorAll('[data-reveal]');
+  var reduce = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function settle() {
+    root.classList.add('is-ready');
+  }
+
+  function showAll() {
+    Array.prototype.forEach.call(items, function (el) {
+      el.classList.add('is-in');
+    });
+    settle();
+  }
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    showAll();
+    return;
+  }
+
+  /* Start on the first painted frame: one rAF to let the browser compute the
+     start state, a second to change it, so the transition always runs. */
+  var started = false;
+
+  function start() {
+    if (started) { return; }
+    started = true;
+    settle();
+  }
+
+  requestAnimationFrame(function () { requestAnimationFrame(start); });
+
+  /* One reveal per element: the observer drops each block as it passes. */
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) { return; }
+      observer.unobserve(entry.target);
+      entry.target.classList.add('is-in');
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+
+  Array.prototype.forEach.call(items, function (el) {
+    observer.observe(el);
+  });
+}());

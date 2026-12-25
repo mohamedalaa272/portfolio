@@ -17,6 +17,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1419'/%3E%3Ctext x='16' y='21.5' font-family='Helvetica,Arial,sans-serif' font-size='12.5' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/plexsans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>
+/* Motion is opt-in. This class arms the hidden start states in the CSS, and
+   the timer puts everything back on screen if the page script never runs. */
+document.documentElement.classList.add('js');
+setTimeout(function () {
+  if (!document.documentElement.classList.contains('is-ready')) {
+    document.documentElement.classList.add('is-ready', 'motion-off');
+  }
+}, 2500);
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -76,10 +86,10 @@
 
   <section class="section" id="about" aria-labelledby="h-about">
     <div class="wrap">
-      <div class="section__head">
+      <div class="section__head" data-reveal>
         <h2 id="h-about">About</h2>
       </div>
-      <div class="prose">
+      <div class="prose" data-reveal>
         <p>I keep a call centre's technology running. At Telemedia Egypt that means the IVR system and the CRM software tied to the company database are watched, the agents who stop taking calls are put back on the line, and new accounts are set up and wired to their PBX and the client's hotline.</p>
         <p>Most of the job is diagnosis under time pressure: a machine that will not boot, a headset that has gone quiet, a session that has dropped out of the CRM. I work on Windows 7 and Windows 10 machines across the floor, route calls from the database, and reach the servers remotely when the fault sits above the desk.</p>
         <p>Before Telemedia I spent two years on the other side of the same discipline: installing and maintaining analogue CCTV systems and Hikvision devices at Reyhana Tech, where a fault had to be found and repaired on site.</p>
@@ -89,11 +99,11 @@
 
   <section class="section" id="experience" aria-labelledby="h-exp">
     <div class="wrap">
-      <div class="section__head">
+      <div class="section__head" data-reveal>
         <h2 id="h-exp">Experience</h2>
       </div>
 
-      <article class="job">
+      <article class="job" data-reveal>
         <div class="job__side">
           <p class="job__when">May 2026 &ndash; Present</p>
           <p class="job__org">Telemedia Egypt</p>
@@ -111,7 +121,7 @@
         </div>
       </article>
 
-      <article class="job">
+      <article class="job" data-reveal>
         <div class="job__side">
           <p class="job__when">2023 &ndash; 2025</p>
           <p class="job__org">Reyhana Tech</p>
@@ -129,10 +139,10 @@
 
   <section class="section" id="skills" aria-labelledby="h-skills">
     <div class="wrap">
-      <div class="section__head">
+      <div class="section__head" data-reveal>
         <h2 id="h-skills">Skills</h2>
       </div>
-      <ul class="skills" role="list">
+      <ul class="skills" role="list" data-reveal>
         <li>Windows 7 and 10</li>
         <li>Help desk support</li>
         <li>IVR systems</li>
@@ -149,10 +159,10 @@
 
   <section class="section" id="education" aria-labelledby="h-edu">
     <div class="wrap">
-      <div class="section__head">
+      <div class="section__head" data-reveal>
         <h2 id="h-edu">Education &amp; certification</h2>
       </div>
-      <div class="cards">
+      <div class="cards" data-reveal>
         <article class="card">
           <p class="card__k">Degree <span aria-hidden="true">·</span> 2024</p>
           <h3>Bachelor's degree, Management Information Systems</h3>
@@ -169,18 +179,18 @@
 
   <section class="contact" id="contact" aria-labelledby="h-contact">
     <div class="wrap">
-      <div class="section__head section__head--dark">
+      <div class="section__head section__head--dark" data-reveal>
         <h2 id="h-contact">Contact</h2>
       </div>
       <div class="contact__in">
-        <div class="contact__text">
+        <div class="contact__text" data-reveal>
           <p class="contact__lede">Email is the quickest way to reach me. The CV has the full history if you need it.</p>
           <p class="contact__actions">
             <a class="btn btn--primary" href="mailto:alaamohames199@gmail.com">Email me</a>
             <a class="btn btn--ghost btn--onDark" href="cv.pdf" download>Download CV<span class="btn__note">PDF</span></a>
           </p>
         </div>
-        <ul class="lines" role="list">
+        <ul class="lines" role="list" data-reveal>
           <li><span class="lines__k">Email</span><a href="mailto:alaamohames199@gmail.com">alaamohames199@gmail.com</a></li>
           <li><span class="lines__k">GitHub</span><a href="https://github.com/mohamedalaa272" rel="me noopener">github.com/mohamedalaa272</a></li>
           <li><span class="lines__k">LinkedIn</span><a href="https://www.linkedin.com/in/mohamedalaa272" rel="me noopener">linkedin.com/in/mohamedalaa272</a></li>
